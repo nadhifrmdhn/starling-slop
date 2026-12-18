@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "1.0.0",
+  "savedAtMs": 1766016000000,
+  "checksum": "178b8722",
+  "payload": {
+    "phase": "PHASE_2_FLEET",
+    "cashIdr": 245000,
+    "gameTimeSec": 685.5,
+    "economyAccumSec": 0.05,
+    "rngState": 2894123456,
+    "weather": "SUNNY",
+    "weatherChangesAtSec": 720,
+    "playerUnitId": "player-1",
+    "units": [
+      {
+        "id": "player-1",
+        "kind": "EBIKE_PLAYER",
+        "zoneId": "OFFICE_LOBBY",
+        "pos": {
+          "x": 6.75,
+          "z": 8.25
+        },
+        "path": [],
+        "stockCups": 38,
+        "maxStockCups": 50,
+        "equipmentTier": "MANUAL_BREW",
+        "hasSnackDisplay": false,
+        "active": true,
+        "consignmentCups": 0
+      },
+      {
+        "id": "rider-1",
+        "kind": "EBIKE_RIDER",
+        "zoneId": "PARK_CANTEEN",
+        "pos": {
+          "x": 17.25,
+          "z": 8.25
+        },
+        "path": [],
+        "stockCups": 29,
+        "maxStockCups": 40,
+        "equipmentTier": "MANUAL_BREW",
+        "hasSnackDisplay": false,
+        "active": true,
+        "consignmentCups": 0
+      },
+      {
+        "id": "rider-2",
+        "kind": "EBIKE_RIDER",
+        "zoneId": "BUS_STOP",
+        "pos": {
+          "x": 17.25,
+          "z": 17.25
+        },
+        "path": [],
+        "stockCups": 31,
+        "maxStockCups": 40,
+        "equipmentTier": "MANUAL_BREW",
+        "hasSnackDisplay": false,
+        "active": true,
+        "consignmentCups": 0
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-KREDIT_UMKM-600",
+        "kind": "KREDIT_UMKM",
+        "remainingIdr": 322000,
+        "dailyInstallmentIdr": 80500,
+        "overdueDays": 0
+      }
+    ],
+    "isSealed": false,
+    "sealedTier": "NONE",
+    "reclaimFeeIdr": 0,
+    "debtCollectorActive": false,
+    "activeModal": null,
+    "activeAlert": null,
+    "activeIncidentId": null,
+    "pendingIncidentId": null,
+    "lastDramaAtSec": 540,
+    "brewCooldownUntilSec": 690,
+    "activeEffects": [],
+    "stats": {
+      "totalCupsSold": 142,
+      "restockCount": 7,
+      "dramasHandled": 3,
+      "loanDefaults": 0,
+      "firstBootMs": 1765929600000,
+      "lastPlayDayKey": "2025-12-17",
+      "day2Return": true
+    }
+  }
+}
