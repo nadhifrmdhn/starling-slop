@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e293b" />
+    <title>Starling to Coffeeshop</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background: #1e293b;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+
+      #game-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        overscroll-behavior: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      #ui-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      #fatal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(15, 23, 42, 0.94);
+        color: #f8fafc;
+      }
+
+      #fatal-overlay[hidden] {
+        display: none;
+      }
+
+      .fatal-card {
+        width: min(100%, 440px);
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      .fatal-card h1 {
+        margin: 0 0 8px;
+        font-size: 1.125rem;
+      }
+
+      .fatal-card p {
+        margin: 0 0 12px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+
+      .fatal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .fatal-actions button {
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: #f59e0b;
+        color: #0f172a;
+      }
+
+      .fatal-actions button.secondary {
+        background: #334155;
+        color: #f8fafc;
+      }
+
+      #fatal-debug-output {
+        width: 100%;
+        min-height: 96px;
+        margin-top: 12px;
+        padding: 8px;
+        box-sizing: border-box;
+        border-radius: 8px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="Kanvas 3D Starling to Coffeeshop"></canvas>
+    <div id="ui-root"></div>
+
+    <div id="fatal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="fatal-title" hidden>
+      <div class="fatal-card">
+        <h1 id="fatal-title">Terjadi Gangguan Tampilan</h1>
+        <p id="fatal-message">
+          Layar game mengalami kendala teknis atau konteks WebGL terputus. Progres lokal Anda tetap diamankan.
+        </p>
+        <div class="fatal-actions">
+          <button type="button" id="fatal-reload-btn">Muat Ulang</button>
+          <button type="button" id="fatal-restore-btn" class="secondary">Pulihkan Save Cadangan</button>
+          <button type="button" id="fatal-copy-btn" class="secondary">Salin Laporan Debug</button>
+        </div>
+        <textarea id="fatal-debug-output" readonly hidden aria-label="Laporan Debug"></textarea>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
